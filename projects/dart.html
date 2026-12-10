@@ -1,81 +1,116 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DART 공시 리서치 에이전트 | 정영균</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#fbfbf9;--ink:#202124;--sub:#5f6368;--faint:#9aa0a6;--rule:#e4e4e0;--green:#1d6b4f;--green-bg:#eef5f1}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DART 공시 리서치 에이전트 | 정영균</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono&display=swap" rel="stylesheet"><style>
+:root{--ink:#111;--sub:#555;--faint:#8a8a8a;--rule:#e6e6e6;--soft:#f4f4f2;--tint:#f2f4f7;--accent:#1d6b4f;--accent-bg:#eaf3ee}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all}
-a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
-h2{font-size:15px;font-weight:600;color:var(--green);margin:72px 0 6px;padding-bottom:10px;border-bottom:2px solid var(--green)}
-.when{color:var(--faint);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.line{display:grid;grid-template-columns:132px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
-.line b{font-weight:600}
-.line .sub{display:block;color:var(--sub);font-size:14px}
-.term{margin:0;background:#202124;color:#e8eaed;font:12.5px/1.65 "IBM Plex Mono",ui-monospace,monospace;padding:14px 16px;border-radius:3px;white-space:pre-wrap;word-break:break-all}
-.term .c{color:#8fd1b3}.term .r{color:#f6aea9}
-footer{margin-top:72px;color:var(--faint);font-size:13px}
-@media (max-width:640px){.line{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.en{font-family:Inter,"Pretendard Variable",Pretendard,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 
-main{max-width:820px;margin:0 auto;padding:40px 28px 96px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:56px}
-.top .who{color:var(--ink);font-weight:600;text-decoration:none}
-.kind{font-size:15px;color:var(--green);font-weight:600;margin:0 0 6px}
-h1{font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin:0 0 12px}
-.lead{font-size:19px;line-height:1.65;color:var(--ink);margin:0 0 32px}
-.head{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:15px;margin-bottom:32px}
-.head th{text-align:left;font-weight:500;color:var(--faint);width:96px;padding:10px 16px 10px 0;vertical-align:top;border-bottom:1px solid var(--rule);white-space:nowrap}
-.head td{padding:10px 0;border-bottom:1px solid var(--rule)}
-.mets{display:flex;gap:0;margin:0 0 8px;background:var(--green-bg);border-radius:3px}
-.mets div{flex:1;padding:16px 20px;border-left:1px solid #fff}
-.mets div:first-child{border-left:0}
-.mets b{display:block;font-size:24px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
-.mets span{font-size:13.5px;color:var(--sub)}
-section.part{margin-top:44px}
-section.part h2{margin-top:0}
-.part ul{margin:12px 0 0;padding-left:1.1em}
-.part li{margin:6px 0;color:#3c4043}
-.part li::marker{color:var(--faint)}
-figure{margin:28px 0 0}
-figure img{display:block;width:100%;border:1px solid var(--rule);border-radius:3px;background:#fff}
-figure.narrow img{width:auto;max-width:100%;max-height:520px}
-figcaption{font-size:13.5px;color:var(--faint);margin-top:8px}
-.dt{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-top:2px solid var(--ink)}
-.dt th{text-align:left;font-weight:500;color:var(--sub);padding:9px 12px;border-bottom:1px solid var(--rule)}
-.dt td{padding:9px 12px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.dt .r{text-align:right;white-space:nowrap}
-.dt tr.hl td{background:var(--green-bg);font-weight:600;color:var(--green)}
-.svgfig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:3px;padding:14px 10px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .25s,border-color .25s}
+.nav .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav .brand{font:700 13px/1 Inter,sans-serif;letter-spacing:.06em;text-decoration:none}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;align-items:center}
+.nav ul a{font:600 13.5px/1 Inter,"Pretendard Variable",sans-serif;text-decoration:none;opacity:.6;padding:6px 0;border-bottom:1.5px solid transparent}
+.nav ul a:hover,.nav ul a[aria-current]{opacity:1;border-bottom-color:currentColor}
+.nav.dark{color:#fff}
+.nav.light,.nav.scrolled{color:var(--ink);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+
+/* footer */
+.foot{background:#000;color:#fff;margin-top:120px;padding:88px 0 36px}
+.foot h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.3;margin:0 0 44px}
+.foot h2 span{display:block;color:#8c8c8c}
+.foot .lbl{font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;color:#8c8c8c;margin:0 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:14px;border:1px solid #555;border-radius:999px;padding:13px 22px;text-decoration:none;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
+.pill b{font-weight:700}
+.pill span{color:#9a9a9a;font-size:13.5px}
+.pill:hover{background:#fff;color:#000;border-color:#fff}
+.pill:hover span{color:#555}
+.foot .bottom{display:flex;justify-content:space-between;margin-top:72px;padding-top:22px;border-top:1px solid #262626;font:500 11.5px/1 Inter,sans-serif;letter-spacing:.1em;color:#8c8c8c}
+.foot .bottom a{text-decoration:none}
+.foot .bottom a:hover{color:#fff}
+
+/* section heads */
+.shead{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin:0 0 32px}
+.shead h2{margin:0;font:900 clamp(40px,6vw,76px)/.95 Inter,"Pretendard Variable",sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+.shead .ko{font-size:13.5px;color:var(--faint)}
+.shead .count{margin-left:auto;font-size:13px;color:var(--faint)}
+.shead.sm h2{font-size:clamp(28px,3.6vw,40px)}
+
+@media (max-width:760px){.wrap{padding:0 20px}.nav ul{gap:16px}.nav ul a{font-size:12.5px}.foot{padding-top:64px}}
+@media (max-width:560px){.nav .brand{display:none}.nav .wrap{justify-content:flex-end}.foot .bottom{flex-direction:column;gap:14px}}
+
+.phero{background:var(--soft);padding:116px 0 64px}
+.phero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.back{display:inline-block;font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;text-decoration:none;color:var(--sub);margin-bottom:34px}
+.back:hover{color:var(--ink)}
+.pnum{font:900 clamp(64px,8vw,104px)/.9 Inter,sans-serif;letter-spacing:-.04em;margin:0 0 18px}
+.kind{font-size:13px;color:var(--sub);margin:0 0 10px}
+.phero h1{font-size:clamp(28px,3.2vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.3;margin:0 0 16px}
+.lead{font-size:16px;color:#333;line-height:1.75;margin:0 0 34px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;border-top:1px solid #d9d9d6;padding-top:22px;margin:0}
+.meta div{min-width:0}
+.meta dt{font:600 10.5px/1 Inter,sans-serif;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-bottom:8px}
+.meta dd{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.meta dd a{text-underline-offset:3px;font-weight:600}
+.meta .wide{grid-column:1/-1}
+.pvis{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -24px rgba(0,0,0,.28)}
+.pvis img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:top left}
+.pvis.svgthumb{padding:22px}
+.pvis.svgthumb svg{display:block;width:100%;height:auto}
+.pvis .term{margin:0;background:#1d1d1f;color:#e8eaed;font:12px/1.65 "IBM Plex Mono",monospace;padding:20px;white-space:pre-wrap;max-height:420px;overflow:hidden}
+.pvis .term .c{color:#8fd1b3}.pvis .term .r{color:#f6aea9}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-bottom:1px solid var(--rule)}
+.stats div{padding:34px 24px 30px;border-left:1px solid var(--rule)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:800 clamp(26px,3vw,38px)/1.1 Inter,"Pretendard Variable",sans-serif;letter-spacing:-.03em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--faint)}
+
+.part{padding-top:96px}
+.part .body{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.part ul{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.part li{position:relative;break-inside:avoid;font-size:15px;color:#333;line-height:1.75;margin:0 0 12px;padding-left:18px}
+.part li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:1.5px;background:var(--ink)}
+.part ul.one-col{columns:1;max-width:820px}
+figure{margin:40px 0 0}
+figure img{display:block;width:100%;border-radius:10px;border:1px solid var(--rule);background:#fff}
+figure.narrow img{width:auto;max-width:100%;max-height:560px}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.figs figure{margin:0}
 .svgfig{display:block}
-.ai{font-size:15px;color:var(--sub);margin:44px 0 0;padding:14px 18px;background:#f1f1ee;border-radius:3px}
-.ai b{color:var(--ink);font-weight:600;margin-right:6px}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:72px;padding-top:18px;border-top:2px solid var(--ink)}
-.pn a{text-decoration:none;color:inherit;display:block}
-.pn small{display:block;color:var(--faint);font-size:13px}
-.pn span{font-size:16px;font-weight:600}
-.pn a:hover span{color:var(--green)}
-.pn .next{text-align:right}
-@media (max-width:640px){main{padding:28px 20px 72px}h1{font-size:28px}.lead{font-size:17px}.mets{flex-direction:column}.mets div{border-left:0;border-top:1px solid #fff}}
-</style></head>
-<body><main>
-<div class="top"><a class="who" href="../index.html">정영균 포트폴리오</a><a href="../index.html#projects">전체 프로젝트</a></div>
-<p class="kind">RAG, AI 에이전트</p>
-<h1>DART 공시 리서치 에이전트</h1>
-<p class="lead">상장사 공시 질문에 원문 근거로 답하고, 답변 속 숫자를 원문과 코드로 대조하는 RAG 에이전트</p>
-<table class="head"><tr><th>기간</th><td>2026.11</td></tr><tr><th>형태</th><td>1인 (동국대 AI 머신러닝 엔지니어 양성과정)</td></tr><tr><th>기술</th><td>LangGraph, Claude API, pgvector, bge-m3, bge-reranker, FastAPI, Redis, Next.js, Docker, AWS EC2</td></tr><tr><th>코드</th><td><a href="https://github.com/suipizza/dart-research-agent" target="_blank" rel="noopener">github.com/suipizza/dart-research-agent</a></td></tr></table>
-<div class="mets"><div><b>55% → 80%</b><span>정답률 (test 20문항)</span></div><div><b>15% → 0%</b><span>원문에 없는 숫자를 쓴 답변</span></div><div><b>47% → 70%</b><span>검색 1위 정답률 (hit@1)</span></div></div><section class="part"><h2>문제</h2><ul><li>공시 내용을 확인하려면 DART에서 회사와 공시를 하나씩 찾아 긴 원문을 직접 읽어야 하는 불편함</li><li>질문하면 원문 근거와 함께 답하는 RAG 서비스로 해결 시도</li><li>기본 RAG(검색 상위 5개를 그대로 넣어 답변)는 공시 데이터 구조 때문에 자주 오답</li><li>공시 원문의 77%가 여러 청크로 잘리고, 표 조각만으로는 어느 회사 숫자인지 판단 불가</li><li>공시의 26%는 자회사 결정을 모회사가 대신 제출, 20%는 이후 정정 공시로 숫자 변경</li></ul></section><section class="part"><h2>설계와 구현</h2><ul><li>DART Open API로 코스피 상위 44곳의 공시 2만여 건 수집, 본문 2,075건을 청킹·임베딩해 pgvector에 저장</li><li>LangGraph로 질문 분석, 재무 API 조회 또는 공시 검색, 답변 작성, 숫자 검증의 흐름 구성. 검증에 걸리면 앞 단계로 되돌아가게끔 설계</li><li>청크 앞에 [회사 | 날짜 | 공시명 | 섹션] 머리말 추가, 잘린 표 조각에 열 이름 반복, cross-encoder로 검색 결과 재정렬</li><li>검색은 청크 단위, 답변 근거는 찾은 공시 전체로 분리. 자회사 공시는 후순위로, 정정 공시는 함께 조회</li></ul><figure class="sec"><div class="svgfig"><svg class="flow" viewBox="0 0 860 330" role="img" aria-label="LangGraph 에이전트 흐름">
-  <defs>
-    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L8,4 L0,8 z" fill="#5f6368"/>
-    </marker>
-  </defs>
-  <style>
+.svgfig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:18px 12px}
+.dt{width:100%;border-collapse:collapse;font-size:14px;border-top:2px solid var(--ink)}
+.dt th{text-align:left;font-weight:600;color:var(--faint);font-size:12.5px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.dt td{padding:12px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.dt .r{text-align:right;white-space:nowrap}
+.dt tr.hl td{background:var(--accent-bg);font-weight:700;color:var(--accent)}
+.term{margin:0;background:#1d1d1f;color:#e8eaed;font:12.5px/1.65 "IBM Plex Mono",monospace;padding:16px 18px;border-radius:10px;white-space:pre-wrap;word-break:break-all}
+.term .c{color:#8fd1b3}.term .r{color:#f6aea9}
+.ai{margin:96px 0 0;padding:22px 26px;background:var(--soft);border-radius:12px;font-size:14.5px;color:var(--sub)}
+.ai b{display:block;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.14em;color:var(--ink);margin-bottom:10px}
+.next{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:96px;padding:34px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);text-decoration:none}
+.next small{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;color:var(--faint);margin-bottom:12px}
+.next span{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-.02em}
+.next .arr{font:400 32px/1 Inter,sans-serif;transition:transform .25s}
+.next:hover .arr{transform:translateX(6px)}
+.next:hover span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+@media (max-width:900px){.phero .grid{grid-template-columns:1fr;gap:40px}.part ul{columns:1}.figs{grid-template-columns:1fr}}
+@media (max-width:640px){.stats div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.phero{padding-top:96px}}
+</style></head><body id="top"><nav class="nav light"><div class="wrap"><a class="brand" href="../index.html">JEONG YEONGGYUN</a><ul><li><a href="../index.html#work" aria-current="page">Work</a></li><li><a href="../index.html#career">Career</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="https://github.com/suipizza" target="_blank" rel="noopener">GitHub</a></li></ul></div></nav><header class="phero"><div class="wrap grid"><div><a class="back" href="../index.html#work">← ALL PROJECTS</a><p class="pnum">01</p><p class="kind">RAG, AI 에이전트</p><h1>DART 공시 리서치 에이전트</h1><p class="lead">상장사 공시 질문에 원문 근거로 답하고, 답변 속 숫자를 원문과 코드로 대조하는 RAG 에이전트</p><dl class="meta"><div><dt>Date</dt><dd>2026.11</dd></div><div><dt>Team</dt><dd>1인 (동국대 AI 머신러닝 엔지니어 양성과정)</dd></div><div class="wide"><dt>Stack</dt><dd>LangGraph, Claude API, pgvector, bge-m3, bge-reranker, FastAPI, Redis, Next.js, Docker, AWS EC2</dd></div><div class="wide"><dt>Code</dt><dd><a href="https://github.com/suipizza/dart-research-agent" rel="noopener" target="_blank">github.com/suipizza/dart-research-agent</a></dd></div></dl></div><div class="pvis"><img alt="" loading="lazy" src="../img/dart_home_thumb.png"/></div></div></header><main><div class="wrap"><div class="stats"><div><b>55% → 80%</b><span>정답률 (test 20문항)</span></div><div><b>15% → 0%</b><span>원문에 없는 숫자를 쓴 답변</span></div><div><b>47% → 70%</b><span>검색 1위 정답률 (hit@1)</span></div></div></div><section class="part wrap"><div class="shead sm"><h2>Problem.</h2><span class="ko">문제</span></div><div class="body"><ul><li>공시 내용을 확인하려면 DART에서 회사와 공시를 하나씩 찾아 긴 원문을 직접 읽어야 하는 불편함</li><li>질문하면 원문 근거와 함께 답하는 RAG 서비스로 해결 시도</li><li>기본 RAG(검색 상위 5개를 그대로 넣어 답변)는 공시 데이터 구조 때문에 자주 오답</li><li>공시 원문의 77%가 여러 청크로 잘리고, 표 조각만으로는 어느 회사 숫자인지 판단 불가</li><li>공시의 26%는 자회사 결정을 모회사가 대신 제출, 20%는 이후 정정 공시로 숫자 변경</li></ul></div></section><section class="part wrap"><div class="shead sm"><h2>Build.</h2><span class="ko">설계와 구현</span></div><div class="body"><ul><li>DART Open API로 코스피 상위 44곳의 공시 2만여 건 수집, 본문 2,075건을 청킹·임베딩해 pgvector에 저장</li><li>LangGraph로 질문 분석, 재무 API 조회 또는 공시 검색, 답변 작성, 숫자 검증의 흐름 구성. 검증에 걸리면 앞 단계로 되돌아가게끔 설계</li><li>청크 앞에 [회사 | 날짜 | 공시명 | 섹션] 머리말 추가, 잘린 표 조각에 열 이름 반복, cross-encoder로 검색 결과 재정렬</li><li>검색은 청크 단위, 답변 근거는 찾은 공시 전체로 분리. 자회사 공시는 후순위로, 정정 공시는 함께 조회</li></ul><figure class="sec"><div class="svgfig"><svg aria-label="LangGraph 에이전트 흐름" class="flow" role="img" viewbox="0 0 860 330">
+<defs>
+<marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="7" refy="4" viewbox="0 0 8 8">
+<path d="M0,0 L8,4 L0,8 z" fill="#5f6368"></path>
+</marker>
+</defs>
+<style>
     .flow text{font-family:"IBM Plex Sans KR",system-ui,sans-serif;fill:#202124}
     .flow .n{fill:#fff;stroke:#202124;stroke-width:1.2}
     .flow .llm{fill:#eef5f1;stroke:#1d6b4f;stroke-width:1.6}
@@ -87,84 +122,70 @@ figcaption{font-size:13.5px;color:var(--faint);margin-top:8px}
     .flow .lbg{font-size:12px;fill:#1d6b4f}
     .flow .end{fill:none;stroke:#202124;stroke-width:1.2}
   </style>
-
-  <!-- 시작 -->
-  <text x="20" y="139" class="t">질문</text>
-  <path class="e" d="M58 134 H86" marker-end="url(#ah)"/>
-
-  <!-- analyze -->
-  <rect class="llm" x="88" y="110" width="110" height="48" rx="3"/>
-  <text x="143" y="132" text-anchor="middle" class="t">질문 분석</text>
-  <text x="143" y="149" text-anchor="middle" class="c">analyze</text>
-
-  <!-- refuse -->
-  <path class="e" d="M143 110 V58 H226" marker-end="url(#ah)"/>
-  <text x="137" y="84" text-anchor="end" class="lb">투자 판단, 범위 밖</text>
-  <rect class="n" x="228" y="34" width="110" height="48" rx="3"/>
-  <text x="283" y="56" text-anchor="middle" class="t">거절 답변</text>
-  <text x="283" y="73" text-anchor="middle" class="c">refuse</text>
-
-  <!-- financial -->
-  <path class="e" d="M198 134 H226" marker-end="url(#ah)"/>
-  <rect class="n" x="228" y="110" width="110" height="48" rx="3"/>
-  <text x="283" y="132" text-anchor="middle" class="t">재무 조회</text>
-  <text x="283" y="149" text-anchor="middle" class="c">financial</text>
-
-  <!-- search 우회 -->
-  <path class="e" d="M143 158 V196 H423 V160" marker-end="url(#ah)"/>
-  <text x="200" y="190" class="lb">공시 질문은 바로 검색</text>
-
-  <!-- retrieve -->
-  <path class="e" d="M338 134 H366" marker-end="url(#ah)"/>
-  <rect class="n" x="368" y="110" width="110" height="48" rx="3"/>
-  <text x="423" y="132" text-anchor="middle" class="t">공시 검색</text>
-  <text x="423" y="149" text-anchor="middle" class="c">retrieve</text>
-
-  <!-- generate -->
-  <path class="e" d="M478 134 H506" marker-end="url(#ah)"/>
-  <rect class="llm" x="508" y="110" width="110" height="48" rx="3"/>
-  <text x="563" y="132" text-anchor="middle" class="t">답변 작성</text>
-  <text x="563" y="149" text-anchor="middle" class="c">generate</text>
-
-  <!-- verify -->
-  <path class="e" d="M618 134 H646" marker-end="url(#ah)"/>
-  <rect class="n" x="648" y="110" width="110" height="48" rx="3"/>
-  <text x="703" y="132" text-anchor="middle" class="t">숫자 검증</text>
-  <text x="703" y="149" text-anchor="middle" class="c">verify</text>
-
-  <!-- 끝 -->
-  <path class="e" d="M758 134 H786" marker-end="url(#ah)"/>
-  <text x="792" y="139" class="t">답변</text>
-  <text x="766" y="124" class="lb">통과</text>
-
-  <!-- retry_search: verify 위로 → retrieve 위 -->
-  <path class="e back" d="M703 110 V24 H423 V108" marker-end="url(#ah)"/>
-  <text x="434" y="18" class="lbg">답을 못 찾음 → 검색 조건을 풀어 다시 검색 (retry_search)</text>
-
-  <!-- retry_generate: verify 아래 → generate 아래 -->
-  <path class="e back" d="M703 158 V250 H563 V160" marker-end="url(#ah)"/>
-  <text x="574" y="270" class="lbg">근거에 없는 숫자 → 그 숫자를 알려 주고</text>
-  <text x="574" y="286" class="lbg">다시 작성 (retry_generate)</text>
-
-  <!-- 범례 -->
-  <rect class="llm" x="20" y="300" width="16" height="12" rx="2"/>
-  <text x="42" y="311" class="lb">Claude 호출</text>
-  <rect class="n" x="130" y="300" width="16" height="12" rx="2"/>
-  <text x="152" y="311" class="lb">코드 (DB 조회, 규칙)</text>
-  <path class="e back" d="M290 306 H318"/>
-  <text x="324" y="311" class="lb">재시도, 최대 2회</text>
+<!-- 시작 -->
+<text class="t" x="20" y="139">질문</text>
+<path class="e" d="M58 134 H86" marker-end="url(#ah)"></path>
+<!-- analyze -->
+<rect class="llm" height="48" rx="3" width="110" x="88" y="110"></rect>
+<text class="t" text-anchor="middle" x="143" y="132">질문 분석</text>
+<text class="c" text-anchor="middle" x="143" y="149">analyze</text>
+<!-- refuse -->
+<path class="e" d="M143 110 V58 H226" marker-end="url(#ah)"></path>
+<text class="lb" text-anchor="end" x="137" y="84">투자 판단, 범위 밖</text>
+<rect class="n" height="48" rx="3" width="110" x="228" y="34"></rect>
+<text class="t" text-anchor="middle" x="283" y="56">거절 답변</text>
+<text class="c" text-anchor="middle" x="283" y="73">refuse</text>
+<!-- financial -->
+<path class="e" d="M198 134 H226" marker-end="url(#ah)"></path>
+<rect class="n" height="48" rx="3" width="110" x="228" y="110"></rect>
+<text class="t" text-anchor="middle" x="283" y="132">재무 조회</text>
+<text class="c" text-anchor="middle" x="283" y="149">financial</text>
+<!-- search 우회 -->
+<path class="e" d="M143 158 V196 H423 V160" marker-end="url(#ah)"></path>
+<text class="lb" x="200" y="190">공시 질문은 바로 검색</text>
+<!-- retrieve -->
+<path class="e" d="M338 134 H366" marker-end="url(#ah)"></path>
+<rect class="n" height="48" rx="3" width="110" x="368" y="110"></rect>
+<text class="t" text-anchor="middle" x="423" y="132">공시 검색</text>
+<text class="c" text-anchor="middle" x="423" y="149">retrieve</text>
+<!-- generate -->
+<path class="e" d="M478 134 H506" marker-end="url(#ah)"></path>
+<rect class="llm" height="48" rx="3" width="110" x="508" y="110"></rect>
+<text class="t" text-anchor="middle" x="563" y="132">답변 작성</text>
+<text class="c" text-anchor="middle" x="563" y="149">generate</text>
+<!-- verify -->
+<path class="e" d="M618 134 H646" marker-end="url(#ah)"></path>
+<rect class="n" height="48" rx="3" width="110" x="648" y="110"></rect>
+<text class="t" text-anchor="middle" x="703" y="132">숫자 검증</text>
+<text class="c" text-anchor="middle" x="703" y="149">verify</text>
+<!-- 끝 -->
+<path class="e" d="M758 134 H786" marker-end="url(#ah)"></path>
+<text class="t" x="792" y="139">답변</text>
+<text class="lb" x="766" y="124">통과</text>
+<!-- retry_search: verify 위로 → retrieve 위 -->
+<path class="e back" d="M703 110 V24 H423 V108" marker-end="url(#ah)"></path>
+<text class="lbg" x="434" y="18">답을 못 찾음 → 검색 조건을 풀어 다시 검색 (retry_search)</text>
+<!-- retry_generate: verify 아래 → generate 아래 -->
+<path class="e back" d="M703 158 V250 H563 V160" marker-end="url(#ah)"></path>
+<text class="lbg" x="574" y="270">근거에 없는 숫자 → 그 숫자를 알려 주고</text>
+<text class="lbg" x="574" y="286">다시 작성 (retry_generate)</text>
+<!-- 범례 -->
+<rect class="llm" height="12" rx="2" width="16" x="20" y="300"></rect>
+<text class="lb" x="42" y="311">Claude 호출</text>
+<rect class="n" height="12" rx="2" width="16" x="130" y="300"></rect>
+<text class="lb" x="152" y="311">코드 (DB 조회, 규칙)</text>
+<path class="e back" d="M290 306 H318"></path>
+<text class="lb" x="324" y="311">재시도, 최대 2회</text>
 </svg>
-</div><figcaption>LangGraph 흐름: 검증에서 걸리면 검색 또는 작성 단계로 되돌아감</figcaption></figure></section><section class="part"><h2>평가 방법</h2><ul><li>DART 원문과 공식 API로 정답을 직접 확인한 질문 73개 구축. 개발 중 참고하는 53개(dev)와 최종 확인용 20개(test)로 분리</li><li>질문 유형: 사실 조회, 재무 수치, 목록, 비교, 요약, 함정(정정, 자회사, 회계연도), 거절</li><li>핵심 숫자와 출처는 코드로, 정답 여부와 환각은 LLM(Claude Sonnet)으로 채점</li><li>사람이 15문항을 따로 채점해 LLM 채점과 15개 모두 일치함을 확인</li></ul></section><section class="part"><h2>검색 개선 실험</h2><ul><li>Haiku와 Sonnet이 공통으로 틀린 문항이 모두 맞는 공시를 찾지 못한 경우로 확인. 모델보다 검색 개선이 필요하다고 판단</li><li>검색 단계만 따로 채점. hit@1은 검색 결과 1위가 정답 공시인 비율, MRR은 정답이 나온 순위의 역수 평균(1위면 1, 2위면 0.5)</li><li>머리말이 없을 때 1위 정답률 47%. 머리말 추가로 62%, 표 열 이름 반복으로 64%, 재순위까지 더해 70%까지 개선</li></ul><figure class="sec"><table class="dt"><thead><tr><th>버전</th><th>바꾼 것</th><th class="r">hit@1</th><th class="r">hit@5</th><th class="r">MRR</th></tr></thead><tbody>
+</div><figcaption>LangGraph 흐름: 검증에서 걸리면 검색 또는 작성 단계로 되돌아감</figcaption></figure></div></section><section class="part wrap"><div class="shead sm"><h2>Evaluation.</h2><span class="ko">평가 방법</span></div><div class="body"><ul><li>DART 원문과 공식 API로 정답을 직접 확인한 질문 73개 구축. 개발 중 참고하는 53개(dev)와 최종 확인용 20개(test)로 분리</li><li>질문 유형: 사실 조회, 재무 수치, 목록, 비교, 요약, 함정(정정, 자회사, 회계연도), 거절</li><li>핵심 숫자와 출처는 코드로, 정답 여부와 환각은 LLM(Claude Sonnet)으로 채점</li><li>사람이 15문항을 따로 채점해 LLM 채점과 15개 모두 일치함을 확인</li></ul></div></section><section class="part wrap"><div class="shead sm"><h2>Experiment.</h2><span class="ko">검색 개선 실험</span></div><div class="body"><ul><li>Haiku와 Sonnet이 공통으로 틀린 문항이 모두 맞는 공시를 찾지 못한 경우로 확인. 모델보다 검색 개선이 필요하다고 판단</li><li>검색 단계만 따로 채점. hit@1은 검색 결과 1위가 정답 공시인 비율, MRR은 정답이 나온 순위의 역수 평균(1위면 1, 2위면 0.5)</li><li>머리말이 없을 때 1위 정답률 47%. 머리말 추가로 62%, 표 열 이름 반복으로 64%, 재순위까지 더해 70%까지 개선</li></ul><figure class="sec"><table class="dt"><thead><tr><th>버전</th><th>바꾼 것</th><th class="r">hit@1</th><th class="r">hit@5</th><th class="r">MRR</th></tr></thead><tbody>
 <tr><td>B</td><td>머리말 없음</td><td class="r">0.47</td><td class="r">0.62</td><td class="r">0.54</td></tr>
 <tr><td>A</td><td>청크 머리말 [회사 | 날짜 | 공시명 | 섹션]</td><td class="r">0.62</td><td class="r">0.89</td><td class="r">0.73</td></tr>
 <tr><td>C</td><td>A + 잘린 표에 열 이름 반복</td><td class="r">0.64</td><td class="r">0.91</td><td class="r">0.75</td></tr>
 <tr class="hl"><td>C+R</td><td>C + cross-encoder 재순위 (후보 40개)</td><td class="r">0.70</td><td class="r">0.87</td><td class="r">0.78</td></tr>
-</tbody></table><figcaption>검색 비교 (dev 53문항, 검색만 평가)</figcaption></figure></section><section class="part"><h2>결과</h2><ul><li>질문 분석, 필터 검색, 숫자 검증을 넣은 LangGraph 에이전트로 dev 정답률 62% → 87%</li><li>청크 조각 대신 찾은 공시 전체를 답변 근거로 넣어 87% → 98%</li><li>test 20문항에서 기본 RAG 11개 → 이 프로젝트 16개 정답, 원문에 없는 숫자를 쓴 답변 3개 → 0개</li></ul><figure class="sec"><table class="dt"><thead><tr><th>단계</th><th>바꾼 것</th><th class="r">정답률</th></tr></thead><tbody>
+</tbody></table><figcaption>검색 비교 (dev 53문항, 검색만 평가)</figcaption></figure></div></section><section class="part wrap"><div class="shead sm"><h2>Result.</h2><span class="ko">결과</span></div><div class="body"><ul><li>질문 분석, 필터 검색, 숫자 검증을 넣은 LangGraph 에이전트로 dev 정답률 62% → 87%</li><li>청크 조각 대신 찾은 공시 전체를 답변 근거로 넣어 87% → 98%</li><li>test 20문항에서 기본 RAG 11개 → 이 프로젝트 16개 정답, 원문에 없는 숫자를 쓴 답변 3개 → 0개</li></ul><figure class="sec"><table class="dt"><thead><tr><th>단계</th><th>바꾼 것</th><th class="r">정답률</th></tr></thead><tbody>
 <tr><td>dev</td><td>기본 RAG (검색 상위 5개 → 답변)</td><td class="r">62%</td></tr>
 <tr><td>dev</td><td>LangGraph 에이전트: 질문 분석, 필터 검색, 숫자 검증, 재시도</td><td class="r">87%</td></tr>
 <tr><td>dev</td><td>+ 찾은 공시 전체를 근거로, 자회사 공시 후순위, 정정 공시 함께 조회</td><td class="r">98%</td></tr>
 <tr><td>test</td><td>기본 RAG</td><td class="r">55% (11/20), 환각 3개</td></tr>
 <tr class="hl"><td>test</td><td>이 프로젝트</td><td class="r">80% (16/20), 환각 0개</td></tr>
-</tbody></table><figcaption>버전별 dev 정답률과 test 비교 (답변 모델 Haiku)</figcaption></figure></section><section class="part"><h2>운영</h2><ul><li>Docker Compose로 5개 컨테이너를 묶어 AWS EC2에 배포. 같은 질문은 Redis 캐시로 0.14초</li><li>Langfuse로 단계별 호출 추적, GitHub Actions로 ruff 검사와 pytest 88개 자동 실행</li></ul></section><section class="part"><h2>화면과 구성</h2><figure><img src="../img/dart_answer.png" alt="실제 화면: 답변 속 숫자를 누르면 원문의 해당 줄과 접수번호 표시"><figcaption>실제 화면: 답변 속 숫자를 누르면 원문의 해당 줄과 접수번호 표시</figcaption></figure><figure><img src="../img/dart_home.png" alt="첫 화면: 대상 기업과 기간, 질문 유형별 예시"><figcaption>첫 화면: 대상 기업과 기간, 질문 유형별 예시</figcaption></figure></section><p class="ai"><b>AI 활용</b>Claude Code로 구현. 구조 설계, 평가셋 구축, 실험 설계와 결과 판단은 직접 수행</p><nav class="pn"><a class="home" href="../index.html#projects"><small>처음으로</small><span>메인 화면</span></a><a class="next" href="briefing.html"><small>다음 프로젝트</small><span>마켓 브리핑 에이전트와 기록 조회 MCP 서버</span></a></nav>
-<footer>정영균, slowstar916@naver.com</footer>
-</main></body></html>
+</tbody></table><figcaption>버전별 dev 정답률과 test 비교 (답변 모델 Haiku)</figcaption></figure></div></section><section class="part wrap"><div class="shead sm"><h2>Operation.</h2><span class="ko">운영</span></div><div class="body"><ul class="one-col"><li>Docker Compose로 5개 컨테이너를 묶어 AWS EC2에 배포. 같은 질문은 Redis 캐시로 0.14초</li><li>Langfuse로 단계별 호출 추적, GitHub Actions로 ruff 검사와 pytest 88개 자동 실행</li></ul></div></section><section class="part wrap"><div class="shead sm"><h2>Screens.</h2><span class="ko">화면과 구성</span></div><div class="body"><div class="figs"><figure><img alt="실제 화면: 답변 속 숫자를 누르면 원문의 해당 줄과 접수번호 표시" src="../img/dart_answer.png"/><figcaption>실제 화면: 답변 속 숫자를 누르면 원문의 해당 줄과 접수번호 표시</figcaption></figure><figure><img alt="첫 화면: 대상 기업과 기간, 질문 유형별 예시" src="../img/dart_home.png"/><figcaption>첫 화면: 대상 기업과 기간, 질문 유형별 예시</figcaption></figure></div></div></section><div class="wrap"><p class="ai"><b class="en">AI USAGE</b>Claude Code로 구현. 구조 설계, 평가셋 구축, 실험 설계와 결과 판단은 직접 수행</p></div><div class="wrap"><a class="next" href="briefing.html"><div><small class="en">NEXT PROJECT</small><span>마켓 브리핑 에이전트와 기록 조회 MCP 서버</span></div><i class="arr" aria-hidden="true">→</i></a></div></main><footer class="foot" id="contact"><div class="wrap"><h2>문제를 정의하고<span>결과를 숫자로 검증합니다.</span></h2><p class="lbl en">CONTACT</p><div class="pills"><a class="pill" href="mailto:slowstar916@naver.com"><b>Email</b><span>slowstar916@naver.com</span><i aria-hidden="true">→</i></a><a class="pill" href="https://github.com/suipizza" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/suipizza</span><i aria-hidden="true">→</i></a></div><div class="bottom en"><span>© 2026 JEONG YEONGGYUN</span><a href="#top">BACK TO TOP ↑</a></div></div></footer></body></html>
